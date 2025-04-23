@@ -2,8 +2,6 @@
 
 import { post } from "@/data/journal/nara-park"
 import SideFilm from "@/components/journal/side-film"
-import Image from "next/image"
-import { X } from "lucide-react"
 import { useState } from "react"
 import FullscreenImageViewer from "@/components/journal/fullscreen-image-viewer"
 

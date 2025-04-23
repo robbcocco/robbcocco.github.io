@@ -1,6 +1,6 @@
 import Link from "next/link"
 import NavbarLite from "@/components/commons/navbar-lite"
-import { latest } from "@/data/latest"
+import { latest } from "@/data/journal/latest"
 
 export default function BlogIndexPage() {
   return (

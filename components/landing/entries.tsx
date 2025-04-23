@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { latest } from "@/data/latest"
+import { latest } from "@/data/journal/latest"
 import { LandingComponent } from "./interfaces"
 import { cn } from "@/lib/utils"
 
