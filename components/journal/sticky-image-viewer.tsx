@@ -12,7 +12,9 @@ interface StickyImageViewerProps {
 export default function StickyImageViewer({ src, alt, onClick }: StickyImageViewerProps) {
   const [navbarHeight, setNavbarHeight] = React.useState(0)
   const [imageHeight, setImageHeight] = React.useState(60) // Initial max height of 60vh
+  const pausedUntilRef = React.useRef(0) // Track timestamp until when scrolling is paused
   const componentRef = React.useRef<HTMLDivElement>(null)
+  const prevSrcRef = React.useRef(src)
   
   React.useEffect(() => {
     // Get initial navbar height
@@ -28,6 +30,12 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     // Handle scroll to dynamically adjust image height
     const handleScroll = () => {
       updateNavbarHeight()
+      
+      const now = Date.now()
+      // If we're in a paused state, don't adjust the image
+      if (now < pausedUntilRef.current) {
+        return
+      }
       
       const scrollY = window.scrollY
       // Use a fixed threshold of 150px for simplicity
@@ -45,8 +53,29 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     }
 
     window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
   }, [])
+
+  // Handle component click - restore full size and pause scroll handling
+  const handleComponentClick = React.useCallback(() => {
+    setImageHeight(60) // Restore to full size
+    
+    // Pause scrolling for the next second
+    pausedUntilRef.current = Date.now() + 1000
+    
+    // Call the original onClick if provided
+    if (onClick) onClick()
+  }, [onClick])
+  
+  // Call handleComponentClick when src changes
+  React.useEffect(() => {
+    if (prevSrcRef.current !== src) {
+      handleComponentClick()
+      prevSrcRef.current = src
+    }
+  }, [src, handleComponentClick])
 
   // Capitalize first letter of alt text
   const capitalizedAlt = alt.charAt(0).toUpperCase() + alt.slice(1)
@@ -54,7 +83,7 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
   return (
     <>
       <div ref={componentRef} className="sticky z-40" style={{ top: `${navbarHeight}px` }}>        
-        <figure onClick={onClick} className="cursor-pointer bg-background pt-2">
+        <figure onClick={handleComponentClick} className="cursor-pointer bg-background pt-1">
           <div className="relative w-full" style={{ maxHeight: `${imageHeight}vh` }}>
             <Image
               src={src}
@@ -66,11 +95,11 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
               priority
             />
           </div>
-          <figcaption className="mt-2 text-sm text-muted-foreground text-center bg-background">
+          <figcaption className="py-1 text-sm text-muted-foreground text-center bg-background">
             {capitalizedAlt}
           </figcaption>
         </figure>
-        <div className="h-8 bg-gradient-to-b from-background to-transparent"></div>
+        <div className="h-6 bg-gradient-to-b from-background to-transparent"></div>
       </div>
     </>
   )
