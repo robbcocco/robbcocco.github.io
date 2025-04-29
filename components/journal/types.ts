@@ -14,6 +14,7 @@ export interface ScrollingFilmProps {
     children: React.ReactNode;
     slideshow: FilmImage[];
     film_brand?: string;
+    portrait?: boolean;
     setSelectedImage: (image: string | null) => void;
 }
 

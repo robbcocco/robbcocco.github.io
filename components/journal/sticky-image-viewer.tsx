@@ -10,6 +10,7 @@ interface StickyImageViewerProps {
 }
 
 export default function StickyImageViewer({ src, alt, onClick }: StickyImageViewerProps) {
+  const [enlarged, setEnlarged] = React.useState(false)
   const [navbarHeight, setNavbarHeight] = React.useState(0)
   const [imageHeight, setImageHeight] = React.useState(60) // Initial max height of 60vh
   const pausedUntilRef = React.useRef(0) // Track timestamp until when scrolling is paused
@@ -43,11 +44,11 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
       if (scrollY < 100) {
         setImageHeight(60) // Full size at the top
       } else if (scrollY > 300) {
-        setImageHeight(20) // Minimum size when scrolled down
+        setImageHeight(25) // Minimum size when scrolled down
       } else {
         // Linear interpolation between 60 and 30 for scrollY between 100 and 300
         const ratio = (scrollY - 100) / 200
-        const calculatedHeight = 60 - (ratio * 20)
+        const calculatedHeight = 60 - (ratio * 40)
         setImageHeight(calculatedHeight)
       }
     }
@@ -56,18 +57,35 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     return () => {
       window.removeEventListener("scroll", handleScroll)
     }
-  }, [])
+  }, [enlarged])
 
   // Handle component click - restore full size and pause scroll handling
   const handleComponentClick = React.useCallback(() => {
-    setImageHeight(60) // Restore to full size
+    if (enlarged) {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY < 100) {
+        setImageHeight(60) // Full size at the top
+      } else if (currentScrollY > 300) {
+        setImageHeight(25) // Minimum size when scrolled down
+      } else {
+        // Linear interpolation between 60 and 30 for scrollY between 100 and 300
+        const ratio = (currentScrollY - 100) / 200
+        const calculatedHeight = 60 - (ratio * 40)
+        setImageHeight(calculatedHeight)
+      }
+      setEnlarged(false)
+      pausedUntilRef.current = Date.now() - 100
+    } else {
+      setImageHeight(60) // Restore to full size
+      setEnlarged(true)
     
-    // Pause scrolling for the next second
-    pausedUntilRef.current = Date.now() + 1000
+      // Pause scrolling for the next half second
+      pausedUntilRef.current = Date.now() + 500
+    }
     
     // Call the original onClick if provided
     if (onClick) onClick()
-  }, [onClick])
+  }, [enlarged, onClick])
   
   // Call handleComponentClick when src changes
   React.useEffect(() => {
@@ -90,7 +108,7 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
               alt={alt}
               width={1000}
               height={1000}
-              className="rounded-md w-full h-auto object-contain transition-all duration-300"
+              className={`rounded-sm w-full h-auto object-cover transition-all duration-300`}
               style={{ maxHeight: `${imageHeight}vh` }}
               priority
             />

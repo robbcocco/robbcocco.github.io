@@ -9,6 +9,7 @@ export default function ScrollingFilm({
     children,
     slideshow,
     film_brand = "",
+    portrait = false,
     setSelectedImage
 }: ScrollingFilmProps) {
     const {
@@ -25,12 +26,12 @@ export default function ScrollingFilm({
             <div className="hidden lg:block">
                 <div style={{ height: height ? `${height}px` : "auto" }} id="container" className="grid gap-2 lg:grid-cols-12">
                     {/* Main Content */}
-                    <div ref={mainContentRef} id="content" className="h-min col-span-8 py-2">
+                    <div ref={mainContentRef} id="content" className="h-min col-span-9 py-2">
                         {children}
                     </div>
 
                     {/* Side Content */}
-                    <div ref={sideContentRef} className={`h-min col-span-4 bg-background`}>
+                    <div ref={sideContentRef} className={`h-min col-span-3 bg-background`}>
                         <div className='grid'>
                             {slideshow.map((image, index) => (
                                 <FilmStrip
@@ -39,7 +40,7 @@ export default function ScrollingFilm({
                                     index={index+1}
                                     onClick={() => setSelectedImage(image.src)}
                                 >
-                                    <Negative src={image.src} alt={image.alt} portrait={false} />
+                                    <Negative src={image.src} alt={image.alt} portrait={portrait} />
                                 </FilmStrip>
                             ))}
                         </div>
