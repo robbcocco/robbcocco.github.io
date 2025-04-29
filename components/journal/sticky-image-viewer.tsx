@@ -39,7 +39,8 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     } else {
       setImageHeight(60) // Restore to full size
     }
-    pausedUntilRef.current = Date.now() - 500
+
+    pausedUntilRef.current = Date.now() + 200
   }
 
   const updateNavbarHeight = () => {
@@ -70,6 +71,7 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     
     // Call the original onClick if provided
     if (onClick) onClick()
+    // pausedUntilRef.current = Date.now() + 100
   }, [enlarged, onClick])
   
   React.useEffect(() => {
@@ -80,15 +82,17 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     return () => {
       window.removeEventListener("scroll", handleScroll)
     }
-  }, [enlarged])
+  }, [])
   
   // Enlarge image when src changes
   React.useEffect(() => {
     if (prevSrcRef.current !== src) {
-      if (!enlarged) setEnlarged(true)
+      pausedUntilRef.current = Date.now() - 500
+      setEnlarged(true)
+      updateImageHeight()
       prevSrcRef.current = src
     }
-  }, [src, enlarged])
+  }, [src])
 
   // Capitalize first letter of alt text
   const capitalizedAlt = alt.charAt(0).toUpperCase() + alt.slice(1)
