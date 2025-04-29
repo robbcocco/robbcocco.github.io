@@ -17,31 +17,29 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
   const componentRef = React.useRef<HTMLDivElement>(null)
   const prevSrcRef = React.useRef(src)
 
-  const updateImageHeight = () => {
+  const updateImageHeight = React.useCallback(() => {
     const now = Date.now()
-    // If we're in a paused state, don't adjust the image
+
     if (now < pausedUntilRef.current) {
       return
     }
 
     if (!enlarged) {
       const currentScrollY = window.scrollY;
+      let newHeight;
       if (currentScrollY < 100) {
-        setImageHeight(60) // Full size at the top
+        newHeight = 60;
       } else if (currentScrollY > 300) {
-        setImageHeight(25) // Minimum size when scrolled down
+        newHeight = 25;
       } else {
-        // Linear interpolation between 60 and 30 for scrollY between 100 and 300
-        const ratio = (currentScrollY - 100) / 200
-        const calculatedHeight = 60 - (ratio * 40)
-        setImageHeight(calculatedHeight)
+        const ratio = (currentScrollY - 100) / 200;
+        newHeight = 60 - (ratio * 40);
       }
+      setImageHeight(newHeight)
     } else {
-      setImageHeight(60) // Restore to full size
+      setImageHeight(60)
     }
-
-    pausedUntilRef.current = Date.now() + 200
-  }
+  }, [enlarged, imageHeight])
 
   const updateNavbarHeight = () => {
     const navbar = document.querySelector('nav')
@@ -50,46 +48,55 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
     }
   }
 
-  const handleScroll = () => {
+  const handleScroll = React.useCallback(() => {
     updateNavbarHeight()
     
     const now = Date.now()
-    // If we're in a paused state, don't adjust the image
     if (now < pausedUntilRef.current) {
       return
     }
     
-    if (enlarged) setEnlarged(false)
-    updateImageHeight()
-  }
-
-  // Handle component click - restore full size and pause scroll handling
-  const handleComponentClick = React.useCallback(() => {
-    pausedUntilRef.current = Date.now() - 500
-    setEnlarged(!enlarged)
-    updateImageHeight()
-    
-    // Call the original onClick if provided
-    if (onClick) onClick()
-    // pausedUntilRef.current = Date.now() + 100
-  }, [enlarged, onClick])
-  
-  React.useEffect(() => {
-    // Set initial navbar height
-    updateNavbarHeight()
-
-    window.addEventListener("scroll", handleScroll)
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
+    if (enlarged) {
+      setEnlarged(false)
     }
-  }, [])
-  
-  // Enlarge image when src changes
+    updateImageHeight()
+  }, [enlarged, updateImageHeight])
+
+  const handleComponentClick = React.useCallback(() => {
+    const now = Date.now()
+    pausedUntilRef.current = now + 300
+    
+    const newEnlarged = !enlarged
+    setEnlarged(newEnlarged)
+    
+    // Immediately set height for better responsiveness
+    setImageHeight(newEnlarged ? 60 : 25)
+    
+    if (onClick) onClick()
+  }, [enlarged, onClick])
+
+  React.useEffect(() => {
+    updateNavbarHeight()
+    
+    let scrollTimeout: NodeJS.Timeout
+    const debouncedScroll = () => {
+      if (scrollTimeout) clearTimeout(scrollTimeout)
+      scrollTimeout = setTimeout(handleScroll, 100)
+    }
+
+    window.addEventListener('scroll', debouncedScroll)
+    return () => {
+      window.removeEventListener('scroll', debouncedScroll)
+      if (scrollTimeout) clearTimeout(scrollTimeout)
+    }
+  }, [handleScroll])
+
   React.useEffect(() => {
     if (prevSrcRef.current !== src) {
-      pausedUntilRef.current = Date.now() - 500
+      // const now = Date.now()
+      // pausedUntilRef.current = now + 300
       setEnlarged(true)
-      updateImageHeight()
+      setImageHeight(60)
       prevSrcRef.current = src
     }
   }, [src])
