@@ -16,52 +16,15 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
   const pausedUntilRef = React.useRef(0) // Track timestamp until when scrolling is paused
   const componentRef = React.useRef<HTMLDivElement>(null)
   const prevSrcRef = React.useRef(src)
-  
-  React.useEffect(() => {
-    // Get initial navbar height
-    const updateNavbarHeight = () => {
-      const navbar = document.querySelector('nav')
-      if (navbar) {
-        setNavbarHeight(navbar.offsetHeight)
-      }
-    }
-    
-    updateNavbarHeight()
-    
-    // Handle scroll to dynamically adjust image height
-    const handleScroll = () => {
-      updateNavbarHeight()
-      
-      const now = Date.now()
-      // If we're in a paused state, don't adjust the image
-      if (now < pausedUntilRef.current) {
-        return
-      }
-      
-      const scrollY = window.scrollY
-      // Use a fixed threshold of 150px for simplicity
-      // Calculate a smooth transition between 60vh and 30vh
-      if (scrollY < 100) {
-        setImageHeight(60) // Full size at the top
-      } else if (scrollY > 300) {
-        setImageHeight(25) // Minimum size when scrolled down
-      } else {
-        // Linear interpolation between 60 and 30 for scrollY between 100 and 300
-        const ratio = (scrollY - 100) / 200
-        const calculatedHeight = 60 - (ratio * 40)
-        setImageHeight(calculatedHeight)
-      }
+
+  const updateImageHeight = () => {
+    const now = Date.now()
+    // If we're in a paused state, don't adjust the image
+    if (now < pausedUntilRef.current) {
+      return
     }
 
-    window.addEventListener("scroll", handleScroll)
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-    }
-  }, [enlarged])
-
-  // Handle component click - restore full size and pause scroll handling
-  const handleComponentClick = React.useCallback(() => {
-    if (enlarged) {
+    if (!enlarged) {
       const currentScrollY = window.scrollY;
       if (currentScrollY < 100) {
         setImageHeight(60) // Full size at the top
@@ -73,27 +36,59 @@ export default function StickyImageViewer({ src, alt, onClick }: StickyImageView
         const calculatedHeight = 60 - (ratio * 40)
         setImageHeight(calculatedHeight)
       }
-      setEnlarged(false)
-      pausedUntilRef.current = Date.now() - 100
     } else {
       setImageHeight(60) // Restore to full size
-      setEnlarged(true)
-    
-      // Pause scrolling for the next half second
-      pausedUntilRef.current = Date.now() + 500
     }
+    pausedUntilRef.current = Date.now() - 500
+  }
+
+  const updateNavbarHeight = () => {
+    const navbar = document.querySelector('nav')
+    if (navbar) {
+      setNavbarHeight(navbar.offsetHeight)
+    }
+  }
+
+  const handleScroll = () => {
+    updateNavbarHeight()
+    
+    const now = Date.now()
+    // If we're in a paused state, don't adjust the image
+    if (now < pausedUntilRef.current) {
+      return
+    }
+    
+    if (enlarged) setEnlarged(false)
+    updateImageHeight()
+  }
+
+  // Handle component click - restore full size and pause scroll handling
+  const handleComponentClick = React.useCallback(() => {
+    pausedUntilRef.current = Date.now() - 500
+    setEnlarged(!enlarged)
+    updateImageHeight()
     
     // Call the original onClick if provided
     if (onClick) onClick()
   }, [enlarged, onClick])
   
-  // Call handleComponentClick when src changes
+  React.useEffect(() => {
+    // Set initial navbar height
+    updateNavbarHeight()
+
+    window.addEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [enlarged])
+  
+  // Enlarge image when src changes
   React.useEffect(() => {
     if (prevSrcRef.current !== src) {
-      handleComponentClick()
+      if (!enlarged) setEnlarged(true)
       prevSrcRef.current = src
     }
-  }, [src, handleComponentClick])
+  }, [src, enlarged])
 
   // Capitalize first letter of alt text
   const capitalizedAlt = alt.charAt(0).toUpperCase() + alt.slice(1)
