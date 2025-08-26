@@ -1,13 +1,16 @@
 import type React from "react"
 import "@/app/globals.css"
-import { Inter } from "next/font/google"
+import { DM_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 
-const inter = Inter({ subsets: ["latin"] })
+const inter = DM_Mono({
+  weight: "400",
+  subsets: ['latin']
+})
 
 export const metadata = {
-  title: "Roberto Cocco - Portfolio",
-  description: "Personal portfolio of Roberto Cocco",
+  title: "robbcocco",
+  description: "",
 }
 
 export default function RootLayout({

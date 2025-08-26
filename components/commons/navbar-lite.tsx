@@ -8,7 +8,7 @@ import { ThemeToggle } from "@/components/ui/theme-toggle"
 
 export default function NavbarLite({ title }: any) {
     return (
-        <nav className="fixed top-0 z-50 flex w-full items-center justify-between border-b bg-background px-6 py-5">
+        <nav className="fixed top-0 z-50 flex w-full items-center justify-between bg-background px-6 py-5">
             <div className="mx-auto flex w-full max-w-[800px] items-center justify-between">
                 <div className="flex items-center gap-2">
                     <Link href="/" className="flex items-center gap-2 text-sm hover:text-primary">

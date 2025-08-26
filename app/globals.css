@@ -32,8 +32,24 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
 }
 
+@keyframes floatFade {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1) rotate(var(--rot, 0deg));
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-18px) scale(0.6) rotate(var(--rot, 0deg));
+  }
+}
+
+.animate-floatFade {
+  animation: floatFade 1200ms ease-out forwards;
+}

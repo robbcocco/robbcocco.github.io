@@ -1,8 +1,6 @@
 export const self = {
     title: "Hi, I'm Roberto Cocco",
     description: `Full time developer, both for sites and negatives!`,
-    email: "",
-    phone: "",
     location: "Cagliari, Italy",
     social: [
         { name: "Lomography", url: "https://www.lomography.com/homes/not_robb" },
