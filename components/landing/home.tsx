@@ -1,46 +1,36 @@
 "use client"
 
-import Link from "next/link"
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { HoverPopItem } from "../ui/hover-pop-item"
+import { PopItem } from "../ui/pop-item"
 
-const homeComponentLinks: { href: string, text: string }[] = [{
-    href: "/",
-    text: "Experiences."
-},{
-    href: "/",
-    text: "Projects."
-},{
-    href: "/",
-    text: "Galleries."
-},{
-    href: "/",
-    text: "Contacts."
-},]
-
-interface HomeComponentProps {
-    className?: string
+interface HomeComponentLink {
+    id: string,
+    text: string,
 }
 
-export const HomeComponent = ({ className }: HomeComponentProps) => {
+interface HomeComponentProps {
+    homeComponents: HomeComponentLink[]
+    className?: string
+    onNavigate?: (section: string) => void
+}
+
+export const HomeComponent = ({ homeComponents, className, onNavigate }: HomeComponentProps) => {
     return (
-        <section className={cn(`flex min-h-screen items-center justify-center px-4 sm:px-6 mb-12 sm:mb-20`, className)}>
+        <section className={cn(`flex h-screen items-center justify-center px-4 sm:px-6`, className)}>
             <div className="mx-auto max-w-[800px] text-left">
-                <ul className="text-sm">
-                    {homeComponentLinks && homeComponentLinks.length > 0 && homeComponentLinks.map(hcl => (
-                        <div className="my-3">
-                            <HoverPopItem bubbleText={"BIP"}>
-                                <Link
-                                    href={hcl.href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="block font-bold py-1 text-muted-foreground transition-colors hover:text-primary"
+                <ul className="">
+                    {homeComponents && homeComponents.length > 0 && homeComponents.map((hcl, index) => (
+                        <li key={index} className="">
+                            <PopItem className="my-1" bubbleText={"BIP"}>
+                                <button
+                                    onClick={() => onNavigate?.(hcl.id)}
+                                    className="block py-4 text-muted-foreground transition-colors hover:text-primary text-left"
                                 >
                                     {hcl.text}
-                                </Link>
-                            </HoverPopItem>
-                        </div>
+                                </button>
+                            </PopItem>
+                        </li>
                     ))}
                 </ul>
             </div>

@@ -2,7 +2,7 @@ export interface Project {
     name: string;
     description: string;
     url: string;
-    source: string;
+    source?: string;
     technologies: string[];
 }
 
@@ -28,12 +28,5 @@ export const projects = [
         url: "https://github.com/robbcocco/qa3ml",
         source: "https://github.com/robbcocco/qa3ml",
         technologies: ["Python", "SPARQL"],
-    },
-    {
-        name: "Placeholder Project",
-        description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-        url: "https://github.com/robbcocco",
-        source: "https://github.com/robbcocco",
-        technologies: ["React", "OpenWeather API", "Chart.js"],
     },
 ]

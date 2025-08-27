@@ -1,16 +1,17 @@
 import type React from "react"
-import "@/app/globals.css"
+import "./globals.css"
 import { DM_Mono } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
 
-const inter = DM_Mono({
+const dmMono = DM_Mono({
   weight: "400",
-  subsets: ['latin']
+  subsets: ['latin'],
+  variable: '--font-dm-mono'
 })
 
 export const metadata = {
   title: "robbcocco",
-  description: "",
+  description: "Roberto Cocco - Software Engineer & Digital Creative",
 }
 
 export default function RootLayout({
@@ -20,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
+      <body className={`${dmMono.variable} font-mono antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}
         </ThemeProvider>
@@ -28,7 +29,3 @@ export default function RootLayout({
     </html>
   )
 }
-
-
-
-import './globals.css'

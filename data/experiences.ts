@@ -30,6 +30,11 @@ export const experiences: Experience[] = [
         role: "Intern / Junior Developer",
         company: "Avanade Italy S.R.L.",
     },
+    {
+        period: "September 2014 - November 2018",
+        role: "Corso di Laurea in Informatica",
+        company: "Universita' degli studi di Cagliari",
+    },
 ]
 
 export const whatido: WhatIDo = {
@@ -37,11 +42,5 @@ export const whatido: WhatIDo = {
     Well versed in backend development with years of experience in building RESTful APIs with Node.js and Express or NestJS.
     Capable of working with a variety of databases, including SQL and NoSQL solutions, also have experience with Docker.
     Passionate about clean code, I try my best at creating maintainable solutions.`,
-    list: [
-        "NodeJS",
-        "ExpressJS",
-        "NestJS",
-        "Typescript",
-        "Docker",
-    ],
+    list: [],
 }
