@@ -31,7 +31,7 @@ export interface HoverPopItemProps {
  *   0%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1) rotate(var(--rot, 0deg)); }
  *   100% { opacity: 0; transform: translateX(-50%) translateY(-18px) scale(0.6) rotate(var(--rot, 0deg)); }
  * }
- * .animate-floatFade { animation: floatFade 1200ms ease-out forwards; }
+ * and the `float-fade` animation in tailwind.config.ts.
  */
 export const PopItem = ({
   children,
@@ -122,7 +122,7 @@ export const PopItem = ({
       {bubbles.map((b) => (
         <span
           key={b.id}
-          className={cn("absolute z-100 pointer-events-none select-none text-sm font-semibold drop-shadow animate-float-fade", bubbleTextClassName)}
+          className={cn("absolute pointer-events-none select-none text-sm font-semibold drop-shadow animate-float-fade", bubbleTextClassName)}
           style={{
             left: `${b.left}px`,
             top: `${b.top}px`,

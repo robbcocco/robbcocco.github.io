@@ -17,13 +17,13 @@ const socialIcons = {
 
 const Contacts: LandingComponent = ({ className }) => {
     return (
-        <section className={cn("flex h-screen items-center justify-center px-4 sm:px-6", className)}>
+        <section className={cn("flex min-h-full items-center justify-center px-4 sm:px-6", className)}>
             <div className="container mx-auto max-w-[800px] px-4 text-center">
                 <div className="space-y-8">
                     <h2 className="text-2xl font-semibold">Get in Touch</h2>
                     
                     <p className="text-muted-foreground leading-relaxed max-w-lg mx-auto">
-                        I'm always interested in hearing about new projects and opportunities.
+                        I&apos;m always interested in hearing about new projects and opportunities.
                     </p>
 
                     <div className="flex justify-center gap-6">

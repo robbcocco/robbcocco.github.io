@@ -16,13 +16,13 @@ export default function Navbar({ icon, onClickTitle }: NavbarProps) {
             <div className="container mx-auto flex h-12 max-w-content items-center justify-between px-4">
                 <Button
                     variant="ghost"
-                    className="flex items-center gap-2 transition-colors hover:text-primary focus:outline-none rounded-sm"
+                    className="flex items-center gap-2 transition-colors hover:text-primary rounded-sm"
                     onClick={onClickTitle}
                 >
                     {icon}
                     <span className="text-lg font-medium pb-1">roberto cocco</span>
                 </Button>
-                <PopItem bubbleText={""} className="z-60">
+                <PopItem bubbleText={""}>
                     <ThemeToggle />
                 </PopItem>
             </div>

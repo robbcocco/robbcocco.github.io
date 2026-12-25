@@ -65,10 +65,6 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      spacing: {
-        section: "6rem",
-        "section-sm": "4rem",
-      },
       maxWidth: {
         content: "800px",
       },

@@ -12,10 +12,9 @@ interface HomeComponentLink {
 interface HomeComponentProps {
     homeComponents: HomeComponentLink[]
     className?: string
-    onNavigate?: (section: string) => void
 }
 
-export const HomeComponent = ({ homeComponents, className, onNavigate }: HomeComponentProps) => {
+export const HomeComponent = ({ homeComponents, className }: HomeComponentProps) => {
     return (
         <section className={cn(`flex h-screen items-center justify-center px-4 sm:px-6`, className)}>
             <div className="mx-auto max-w-[800px] text-left">
@@ -23,12 +22,12 @@ export const HomeComponent = ({ homeComponents, className, onNavigate }: HomeCom
                     {homeComponents && homeComponents.length > 0 && homeComponents.map((hcl, index) => (
                         <li key={index} className="">
                             <PopItem className="my-1" bubbleText={"BIP"}>
-                                <button
-                                    onClick={() => onNavigate?.(hcl.id)}
-                                    className="block py-4 text-muted-foreground transition-colors hover:text-primary text-left"
+                                <a
+                                    href={`#${hcl.id}`}
+                                    className="block -mx-2 px-2 py-4 rounded-md text-muted-foreground transition-colors hover:text-primary text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                 >
                                     {hcl.text}
-                                </button>
+                                </a>
                             </PopItem>
                         </li>
                     ))}

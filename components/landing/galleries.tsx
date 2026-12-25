@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 const Galleries: LandingComponent = ({ className }) => {
     return (
-        <section className={cn(`flex h-screen items-center px-4 sm:px-6`, className)}>
+        <section className={cn(`flex min-h-full items-center px-4 sm:px-6`, className)}>
             <div className="mx-auto max-w-[800px]">
             </div>
         </section>
