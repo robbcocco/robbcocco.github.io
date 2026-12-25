@@ -18,9 +18,9 @@ export const HomeComponent = ({ homeComponents, className }: HomeComponentProps)
     return (
         <section className={cn(`flex h-screen items-center justify-center px-4 sm:px-6`, className)}>
             <div className="mx-auto max-w-[800px] text-left">
-                <ul className="">
-                    {homeComponents && homeComponents.length > 0 && homeComponents.map((hcl, index) => (
-                        <li key={index} className="">
+                <ul>
+                    {homeComponents.map((hcl) => (
+                        <li key={hcl.id}>
                             <PopItem className="my-1" bubbleText={"BIP"}>
                                 <a
                                     href={`#${hcl.id}`}

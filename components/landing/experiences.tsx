@@ -11,6 +11,24 @@ import {
     CollapsibleTrigger,
 } from "@/components/ui/collapsible"
 
+const Timeline = () => (
+    <>
+        <h2 className="text-2xl font-semibold">Experience</h2>
+        <div className="space-y-6">
+            {experiences.map((item, index) => (
+                <div
+                    key={index}
+                    className="relative pl-8 before:absolute before:left-0 before:top-2 before:h-2 before:w-2 before:rounded-full before:bg-primary"
+                >
+                    <div className="text-sm text-muted-foreground">{item.period}</div>
+                    <div className="font-medium">{item.role}</div>
+                    <div className="text-sm text-muted-foreground">{item.company}</div>
+                </div>
+            ))}
+        </div>
+    </>
+)
+
 const Experiences: LandingComponent = ({ className }) => {
     const [isTimelineOpen, setIsTimelineOpen] = React.useState(false)
 
@@ -26,35 +44,11 @@ const Experiences: LandingComponent = ({ className }) => {
                                 </Button>
                             </CollapsibleTrigger>
                             <CollapsibleContent className="space-y-6">
-                                <h2 className="text-2xl font-semibold">Experience</h2>
-                                <div className="space-y-6">
-                                    {experiences.map((item, index) => (
-                                        <div
-                                            key={index}
-                                            className="relative pl-8 before:absolute before:left-0 before:top-2 before:h-2 before:w-2 before:rounded-full before:bg-primary"
-                                        >
-                                            <div className="text-sm text-muted-foreground">{item.period}</div>
-                                            <div className="font-medium">{item.role}</div>
-                                            <div className="text-sm text-muted-foreground">{item.company}</div>
-                                        </div>
-                                    ))}
-                                </div>
+                                <Timeline />
                             </CollapsibleContent>
                         </Collapsible>
                         <div className="hidden space-y-6 lg:block">
-                            <h2 className="text-2xl font-semibold">Experience</h2>
-                            <div className="space-y-6">
-                                {experiences.map((item, index) => (
-                                    <div
-                                        key={index}
-                                        className="relative pl-8 before:absolute before:left-0 before:top-2 before:h-2 before:w-2 before:rounded-full before:bg-primary"
-                                    >
-                                        <div className="text-sm text-muted-foreground">{item.period}</div>
-                                        <div className="font-medium">{item.role}</div>
-                                        <div className="text-sm text-muted-foreground">{item.company}</div>
-                                    </div>
-                                ))}
-                            </div>
+                            <Timeline />
                         </div>
                     </div>
                     <div className="space-y-6">

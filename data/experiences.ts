@@ -1,10 +1,10 @@
-export interface Experience {
+interface Experience {
     period: string;
     role: string;
     company: string;
 }
 
-export interface WhatIDo {
+interface WhatIDo {
     description: string;
     list: string[];
 }

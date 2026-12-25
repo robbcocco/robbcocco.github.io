@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 
-export type Bubble = {
+type Bubble = {
   id: number;
   left: number;
   top: number;
@@ -9,9 +9,9 @@ export type Bubble = {
   rot: number;
 };
 
-export type CSSVars = React.CSSProperties & { ["--rot"]?: string };
+type CSSVars = React.CSSProperties & { ["--rot"]?: string };
 
-export interface HoverPopItemProps {
+interface HoverPopItemProps {
   children: React.ReactNode;
   bubbleText: string;
   rotateMaxDeg?: number;
@@ -43,23 +43,8 @@ export const PopItem = ({
 }: HoverPopItemProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
   const idRef = useRef(0);
   const hasSpawnedThisHover = useRef(false);
-
-  // Detect if the device supports touch
-  useEffect(() => {
-    const checkTouchDevice = () => {
-      return (
-        'ontouchstart' in window ||
-        navigator.maxTouchPoints > 0 ||
-        // @ts-ignore - for older browsers
-        navigator.msMaxTouchPoints > 0
-      );
-    };
-    
-    setIsTouchDevice(checkTouchDevice());
-  }, []);
 
   const PADDING = 12; // inner safety margin
   const JITTER_X = 18; // random horizontal jitter radius (px)
@@ -93,10 +78,10 @@ export const PopItem = ({
   }
 
   function handleMouseEnter(e: React.MouseEvent<HTMLDivElement>) {
-    if (!hasSpawnedThisHover.current) {
-      spawnBubbleAt(e);
-      hasSpawnedThisHover.current = true;
-    }
+    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    if (hasSpawnedThisHover.current || isTouchDevice) return;
+    spawnBubbleAt(e);
+    hasSpawnedThisHover.current = true;
   }
 
   function handleMouseLeave() {
@@ -113,8 +98,8 @@ export const PopItem = ({
     <div
       ref={ref}
       className={cn("relative overflow-visible transition-colors", className)}
-      onMouseEnter={isTouchDevice ? undefined : handleMouseEnter}
-      onMouseLeave={isTouchDevice ? undefined : handleMouseLeave}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       onClickCapture={handleClick}
     >
       {children}
